@@ -189,6 +189,18 @@ function pluginMapButtons(){
   $('#links').append(b);
  });
 }
+function basqaruDirectionButtons(){
+ if(index!==9)return;
+ const labels=lang==='kk'?['Жоспарлау','Оқу жұмысы','Тәрбие жұмысы','Ғылыми-әдістемелік жұмыс','Басқару құжаттары','Тарификация']:['Планирование','Учебная работа','Воспитательная работа','Научно-методическая работа','Управленческие документы','Тарификация'];
+ labels.forEach((label,i)=>{
+  const b=document.createElement('button');b.className='plugin-map-card basqaru-direction';
+  b.setAttribute('aria-label',lang==='kk'?`${label} бетін ашу`:`Открыть: ${label}`);
+  b.dataset.targetPage=String(i+11);
+  Object.assign(b.style,{left:(270+i%2*503)/1440*100+'%',top:(241+Math.floor(i/2)*144)/810*100+'%',width:393/1440*100+'%',height:114/810*100+'%'});
+  b.onclick=()=>{navigateSection('basqaru',i+10,true);$('#select').focus()};
+  $('#links').append(b);
+ });
+}
 function tarbieExamples(){
  if(index!==6)return;
  const labels=lang==='kk'?['Жылдық тәрбие жоспары','Сынып сағатының материалдары','Ата-анамен байланыс','Буллинг профилактикасы']:['Годовой план воспитательной работы','Материалы классного часа','Связь с родителями','Профилактика буллинга'];
@@ -274,7 +286,7 @@ function ethicsResources(){
 
 function show(n){
  const pages=sectionPages();index=pages.includes(n)?n:pages[0];const position=pages.indexOf(index),total=pages.length;
- sequence++;renderTask?.cancel();$('#canvas').style.visibility='hidden';$('#links').replaceChildren();surveyButton();pluginMapButtons();roleEffect();ustazExample();tarbieExamples();gylymExample();ethicsResources();
+ sequence++;renderTask?.cancel();$('#canvas').style.visibility='hidden';$('#links').replaceChildren();surveyButton();pluginMapButtons();basqaruDirectionButtons();roleEffect();ustazExample();tarbieExamples();gylymExample();ethicsResources();
  $('#preview').src=active.previews[index];$('#preview').alt=`${position+1}. ${active.titles[index]}`;$('#counter').textContent=`${position+1} / ${total}`;$('#select').value=index;
  $('#prev').disabled=position===0;$('#next').disabled=position===total-1;$('#progress').style.width=((position+1)/total*100)+'%';
  $('#announce').textContent=`${scope==='main'?'':pluginSections[scope].name+' · '}${position+1} / ${total}: ${active.titles[index]}`;
