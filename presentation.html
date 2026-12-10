@@ -10,6 +10,7 @@
 @media print{@page{size:16in 9in;margin:0}body{height:auto;overflow:visible;background:white}#app,dialog,#progress{display:none!important}#print{display:block}#print img{display:block;width:100%;height:auto;break-after:page}#print img:last-child{break-after:auto}}
 #survey-dialog{width:96vw;max-width:1500px;height:94dvh;max-height:94dvh;padding:14px}#survey-dialog header{margin-bottom:10px}#survey-dialog iframe{width:100%;height:calc(100% - 108px);border:0;border-radius:10px;background:#fff;color-scheme:light}#survey-dialog p{margin:8px 0 0;color:#cbd2e6;font-size:13px}#survey-dialog a{color:#b7dcff}.survey-open{position:absolute;left:6.944444%;top:61.481481%;width:45.833333%;height:7.654321%;border:0;border-radius:12px;background:transparent!important;padding:0;min-height:0}.survey-open:hover{box-shadow:inset 0 0 0 3px #b7a4ff}.survey-open:focus-visible{outline:3px solid #18234f;outline-offset:3px}
 #language-bar{display:flex;justify-content:flex-end;align-items:center;padding:7px 18px 3px;min-height:48px;background:#111525}.language-toggle{display:flex;gap:4px;padding:3px;background:#1b2136;border:1px solid #46506c;border-radius:12px}.language-toggle button{min-height:30px;padding:5px 14px;font-size:14px;border:0;background:transparent;color:#c5cde6}.language-toggle button[aria-pressed="true"]{background:#713fff;color:white;box-shadow:0 2px 8px #0003}@media(max-width:540px){#language-bar{padding:5px 9px 2px;min-height:44px}.language-toggle button{font-size:13px;padding:5px 12px}}
+.survey-results{top:72.222222%;height:6.666667%}#results-dialog{max-width:650px;padding:28px}#results-dialog h2{font-size:23px;line-height:1.3;color:#c9baff}#results-dialog p{font-size:17px;line-height:1.65;color:#d0d6e6}dialog[open]{animation:dialog-enter .18s ease-out}@keyframes dialog-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -19,69 +20,70 @@
 <dialog id="gallery"><header><h1>Барлық слайд</h1><button data-close="gallery" aria-label="Жабу">✕</button></header><div id="grid"></div></dialog>
 <dialog id="help"><header><h1>Презентацияны басқару</h1><button data-close="help" aria-label="Жабу">✕</button></header><p><kbd>←</kbd> <kbd>→</kbd> — слайдтарды ауыстыру<br><kbd>Home</kbd> / <kbd>End</kbd> — бірінші / соңғы слайд<br><kbd>F</kbd> — толық экран<br><kbd>G</kbd> — барлық слайд<br><kbd>Esc</kbd> — терезені жабу</p><p>Телефонда слайдтарды оңға немесе солға сырғытып ауыстыруға болады.</p><p>15 слайд · Слайдтарды интернетсіз көруге болады. Сауалнамаға интернет қажет. Дизайн Canva экспортынан сақталған. Мәтінді өзгерту үшін Canva түпнұсқасын пайдаланыңыз.</p><a class="download" id="download" download="BilimAI_Mektep.pdf">PDF жүктеу</a></dialog>
 <dialog id="survey-dialog"><header><h1>Экспресс-сауалнама</h1><button data-close="survey-dialog" aria-label="Сауалнаманы жабу">✕</button></header><iframe id="survey-frame" title="Директор орынбасарларына арналған сауалнама"></iframe><p>Интернет қажет. Егер сауалнама ашылмаса, <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/" target="_blank" rel="noopener noreferrer">жеке терезеде ашыңыз</a>.</p></dialog>
+<dialog id="results-dialog"><header><h1>Нәтижелерді көру</h1><button data-close="results-dialog" aria-label="Жабу">✕</button></header><h2 id="results-status"></h2><p id="results-note"></p></dialog>
 <div id="print"></div>
 <noscript>Презентацияны көрсету үшін браузерде JavaScript қосыңыз.</noscript>
 <script>window.presentationChunks=[];</script>
-<script src="presentation-data-00.js?v=planning2"></script>
-<script src="presentation-data-01.js?v=planning2"></script>
-<script src="presentation-data-02.js?v=planning2"></script>
-<script src="presentation-data-03.js?v=planning2"></script>
-<script src="presentation-data-04.js?v=planning2"></script>
-<script src="presentation-data-05.js?v=planning2"></script>
-<script src="presentation-data-06.js?v=planning2"></script>
-<script src="presentation-data-07.js?v=planning2"></script>
-<script src="presentation-data-08.js?v=planning2"></script>
-<script src="presentation-data-09.js?v=planning2"></script>
-<script src="presentation-data-10.js?v=planning2"></script>
-<script src="presentation-data-11.js?v=planning2"></script>
-<script src="presentation-data-12.js?v=planning2"></script>
-<script src="presentation-data-13.js?v=planning2"></script>
-<script src="presentation-data-14.js?v=planning2"></script>
-<script src="presentation-data-15.js?v=planning2"></script>
-<script src="presentation-data-16.js?v=planning2"></script>
-<script src="presentation-data-17.js?v=planning2"></script>
-<script src="presentation-data-18.js?v=planning2"></script>
-<script src="presentation-data-19.js?v=planning2"></script>
-<script src="presentation-data-20.js?v=planning2"></script>
-<script src="presentation-data-21.js?v=planning2"></script>
-<script src="presentation-data-22.js?v=planning2"></script>
-<script src="presentation-data-23.js?v=planning2"></script>
-<script src="presentation-data-24.js?v=planning2"></script>
-<script src="presentation-data-25.js?v=planning2"></script>
-<script src="presentation-data-26.js?v=planning2"></script>
-<script src="presentation-data-27.js?v=planning2"></script>
-<script src="presentation-data-28.js?v=planning2"></script>
-<script src="presentation-data-29.js?v=planning2"></script>
-<script src="presentation-data-30.js?v=planning2"></script>
-<script src="presentation-data-31.js?v=planning2"></script>
-<script src="presentation-data-32.js?v=planning2"></script>
-<script src="presentation-data-33.js?v=planning2"></script>
-<script src="presentation-data-34.js?v=planning2"></script>
-<script src="presentation-data-35.js?v=planning2"></script>
-<script src="presentation-data-36.js?v=planning2"></script>
-<script src="presentation-data-37.js?v=planning2"></script>
-<script src="presentation-data-38.js?v=planning2"></script>
-<script src="presentation-data-39.js?v=planning2"></script>
-<script src="presentation-data-40.js?v=planning2"></script>
-<script src="presentation-data-41.js?v=planning2"></script>
-<script src="presentation-data-42.js?v=planning2"></script>
-<script src="presentation-data-43.js?v=planning2"></script>
-<script src="presentation-data-44.js?v=planning2"></script>
-<script src="presentation-data-45.js?v=planning2"></script>
-<script src="presentation-data-46.js?v=planning2"></script>
-<script src="presentation-data-47.js?v=planning2"></script>
-<script src="presentation-data-48.js?v=planning2"></script>
-<script src="presentation-data-49.js?v=planning2"></script>
-<script src="presentation-data-50.js?v=planning2"></script>
-<script src="presentation-data-51.js?v=planning2"></script>
-<script src="presentation-data-52.js?v=planning2"></script>
-<script src="presentation-data-53.js?v=planning2"></script>
+<script src="presentation-data-00.js?v=survey3"></script>
+<script src="presentation-data-01.js?v=survey3"></script>
+<script src="presentation-data-02.js?v=survey3"></script>
+<script src="presentation-data-03.js?v=survey3"></script>
+<script src="presentation-data-04.js?v=survey3"></script>
+<script src="presentation-data-05.js?v=survey3"></script>
+<script src="presentation-data-06.js?v=survey3"></script>
+<script src="presentation-data-07.js?v=survey3"></script>
+<script src="presentation-data-08.js?v=survey3"></script>
+<script src="presentation-data-09.js?v=survey3"></script>
+<script src="presentation-data-10.js?v=survey3"></script>
+<script src="presentation-data-11.js?v=survey3"></script>
+<script src="presentation-data-12.js?v=survey3"></script>
+<script src="presentation-data-13.js?v=survey3"></script>
+<script src="presentation-data-14.js?v=survey3"></script>
+<script src="presentation-data-15.js?v=survey3"></script>
+<script src="presentation-data-16.js?v=survey3"></script>
+<script src="presentation-data-17.js?v=survey3"></script>
+<script src="presentation-data-18.js?v=survey3"></script>
+<script src="presentation-data-19.js?v=survey3"></script>
+<script src="presentation-data-20.js?v=survey3"></script>
+<script src="presentation-data-21.js?v=survey3"></script>
+<script src="presentation-data-22.js?v=survey3"></script>
+<script src="presentation-data-23.js?v=survey3"></script>
+<script src="presentation-data-24.js?v=survey3"></script>
+<script src="presentation-data-25.js?v=survey3"></script>
+<script src="presentation-data-26.js?v=survey3"></script>
+<script src="presentation-data-27.js?v=survey3"></script>
+<script src="presentation-data-28.js?v=survey3"></script>
+<script src="presentation-data-29.js?v=survey3"></script>
+<script src="presentation-data-30.js?v=survey3"></script>
+<script src="presentation-data-31.js?v=survey3"></script>
+<script src="presentation-data-32.js?v=survey3"></script>
+<script src="presentation-data-33.js?v=survey3"></script>
+<script src="presentation-data-34.js?v=survey3"></script>
+<script src="presentation-data-35.js?v=survey3"></script>
+<script src="presentation-data-36.js?v=survey3"></script>
+<script src="presentation-data-37.js?v=survey3"></script>
+<script src="presentation-data-38.js?v=survey3"></script>
+<script src="presentation-data-39.js?v=survey3"></script>
+<script src="presentation-data-40.js?v=survey3"></script>
+<script src="presentation-data-41.js?v=survey3"></script>
+<script src="presentation-data-42.js?v=survey3"></script>
+<script src="presentation-data-43.js?v=survey3"></script>
+<script src="presentation-data-44.js?v=survey3"></script>
+<script src="presentation-data-45.js?v=survey3"></script>
+<script src="presentation-data-46.js?v=survey3"></script>
+<script src="presentation-data-47.js?v=survey3"></script>
+<script src="presentation-data-48.js?v=survey3"></script>
+<script src="presentation-data-49.js?v=survey3"></script>
+<script src="presentation-data-50.js?v=survey3"></script>
+<script src="presentation-data-51.js?v=survey3"></script>
+<script src="presentation-data-52.js?v=survey3"></script>
+<script src="presentation-data-53.js?v=survey3"></script>
 <script type="module">
 const data=JSON.parse(window.presentationChunks.join(''));delete window.presentationChunks;
 const $=s=>document.querySelector(s),count=data.titles.length;
 const ui={
- kk:{support:'Әдістемелік қолдау',prev:'Алдыңғы слайд',next:'Келесі слайд',select:'Слайдты таңдау',slides:'Слайдтар',all:'Барлық слайд',full:'Толық экран',help:'Анықтама',close:'Жабу',control:'Презентацияны басқару',download:'PDF жүктеу',survey:'Экспресс-сауалнама',open:'Сауалнаманы осы жерде ашу',closeSurvey:'Сауалнаманы жабу',frame:'Директор орынбасарларына арналған сауалнама',error:'Алдын ала көрініс көрсетіліп тұр. Толық сапа үшін PDF жүктеңіз.',fullError:'Толық экран үшін браузердің F11 пернесін қолданыңыз.',keys:'<kbd>←</kbd> <kbd>→</kbd> — слайдтарды ауыстыру<br><kbd>Home</kbd> / <kbd>End</kbd> — бірінші / соңғы слайд<br><kbd>F</kbd> — толық экран<br><kbd>G</kbd> — барлық слайд<br><kbd>Esc</kbd> — терезені жабу',touch:'Телефонда слайдтарды оңға немесе солға сырғытып ауыстыруға болады.',details:'15 слайд · Қазақша және орысша нұсқалар. Сауалнамаға интернет қажет. PDF таңдалған тілде жүктеледі.',surveyNote:'Интернет қажет. Егер сауалнама ашылмаса, <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/" target="_blank" rel="noopener noreferrer">жеке терезеде ашыңыз</a>.'},
- ru:{support:'Методическая поддержка',prev:'Предыдущий слайд',next:'Следующий слайд',select:'Выбрать слайд',slides:'Слайды',all:'Все слайды',full:'Полный экран',help:'Справка',close:'Закрыть',control:'Управление презентацией',download:'Скачать PDF',survey:'Экспресс-опрос',open:'Открыть опрос здесь',closeSurvey:'Закрыть опрос',frame:'Опрос для заместителей директора',error:'Показан предварительный просмотр. Для полного качества скачайте PDF.',fullError:'Для полного экрана используйте клавишу F11 в браузере.',keys:'<kbd>←</kbd> <kbd>→</kbd> — переключение слайдов<br><kbd>Home</kbd> / <kbd>End</kbd> — первый / последний слайд<br><kbd>F</kbd> — полный экран<br><kbd>G</kbd> — все слайды<br><kbd>Esc</kbd> — закрыть окно',touch:'На телефоне можно переключать слайды свайпом вправо или влево.',details:'15 слайдов · Казахская и русская версии. Для опроса нужен интернет. PDF скачивается на выбранном языке.',surveyNote:'Нужен интернет. Если опрос не открылся, <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/" target="_blank" rel="noopener noreferrer">откройте его в отдельном окне</a>.'}
+ kk:{support:'Әдістемелік қолдау',prev:'Алдыңғы слайд',next:'Келесі слайд',select:'Слайдты таңдау',slides:'Слайдтар',all:'Барлық слайд',full:'Толық экран',help:'Анықтама',close:'Жабу',control:'Презентацияны басқару',download:'PDF жүктеу',survey:'Экспресс-сауалнама',open:'Сауалнамаға қатысу',results:'Нәтижелерді көру',resultsStatus:'Ортақ нәтижелер әзірге қолжетімсіз',resultsNote:'Қатысушылардың жауаптарын ортақ жинау әлі қосылмаған. Жауаптар әр қатысушының браузерінде бөлек сақталады. Ортақ нәтижелер жинау жүйесі қосылғаннан кейін көрсетіледі.',closeSurvey:'Сауалнаманы жабу',frame:'Директор орынбасарларына арналған сауалнама',error:'Алдын ала көрініс көрсетіліп тұр. Толық сапа үшін PDF жүктеңіз.',fullError:'Толық экран үшін браузердің F11 пернесін қолданыңыз.',keys:'<kbd>←</kbd> <kbd>→</kbd> — слайдтарды ауыстыру<br><kbd>Home</kbd> / <kbd>End</kbd> — бірінші / соңғы слайд<br><kbd>F</kbd> — толық экран<br><kbd>G</kbd> — барлық слайд<br><kbd>Esc</kbd> — терезені жабу',touch:'Телефонда слайдтарды оңға немесе солға сырғытып ауыстыруға болады.',details:'15 слайд · Қазақша және орысша нұсқалар. Сауалнамаға интернет қажет. PDF таңдалған тілде жүктеледі.',surveyNote:'Интернет қажет. Егер сауалнама ашылмаса, <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/" target="_blank" rel="noopener noreferrer">жеке терезеде ашыңыз</a>.'},
+ ru:{support:'Методическая поддержка',prev:'Предыдущий слайд',next:'Следующий слайд',select:'Выбрать слайд',slides:'Слайды',all:'Все слайды',full:'Полный экран',help:'Справка',close:'Закрыть',control:'Управление презентацией',download:'Скачать PDF',survey:'Экспресс-опрос',open:'Пройти опрос',results:'Посмотреть результаты',resultsStatus:'Общие результаты пока недоступны',resultsNote:'Общий сбор ответов участников ещё не подключён. Сейчас ответы сохраняются отдельно в браузере каждого участника. Общие результаты появятся после подключения системы сбора.',closeSurvey:'Закрыть опрос',frame:'Опрос для заместителей директора',error:'Показан предварительный просмотр. Для полного качества скачайте PDF.',fullError:'Для полного экрана используйте клавишу F11 в браузере.',keys:'<kbd>←</kbd> <kbd>→</kbd> — переключение слайдов<br><kbd>Home</kbd> / <kbd>End</kbd> — первый / последний слайд<br><kbd>F</kbd> — полный экран<br><kbd>G</kbd> — все слайды<br><kbd>Esc</kbd> — закрыть окно',touch:'На телефоне можно переключать слайды свайпом вправо или влево.',details:'15 слайдов · Казахская и русская версии. Для опроса нужен интернет. PDF скачивается на выбранном языке.',surveyNote:'Нужен интернет. Если опрос не открылся, <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/" target="_blank" rel="noopener noreferrer">откройте его в отдельном окне</a>.'}
 };
 let lang='kk';try{lang=localStorage.getItem('bilimai-presentation-language')==='ru'?'ru':'kk'}catch{}
 const requestedLang=new URLSearchParams(location.search).get('lang');if(['kk','ru'].includes(requestedLang))lang=requestedLang;
@@ -95,7 +97,7 @@ function applyLabels(){
  const t=ui[lang];document.documentElement.lang=lang;
  for(const key of ['prev','next','fullscreen','info']){const label=t[{prev:'prev',next:'next',fullscreen:'full',info:'help'}[key]];$('#'+key).setAttribute('aria-label',label);$('#'+key).title=label}
  setText('.brand small',t.support);setText('label[for="select"]',t.select);setText('#overview .text-label',t.slides);$('#overview').title=t.all+' (G)';
- setText('#gallery h1',t.all);setText('#help h1',t.control);setText('#download',t.download);setText('#survey-dialog h1',t.survey);
+ setText('#gallery h1',t.all);setText('#help h1',t.control);setText('#download',t.download);setText('#survey-dialog h1',t.survey);setText('#results-dialog h1',t.results);setText('#results-status',t.resultsStatus);setText('#results-note',t.resultsNote);
  document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',b.dataset.close==='survey-dialog'?t.closeSurvey:t.close));
  const ps=$('#help').querySelectorAll('p');ps[0].innerHTML=t.keys;ps[1].textContent=t.touch;ps[2].textContent=t.details;
  $('#survey-dialog p').innerHTML=t.surveyNote;$('#survey-frame').title=t.frame;
@@ -104,7 +106,11 @@ function applyLabels(){
  active.titles.forEach((title,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${title}`;$('#select').append(o);const b=document.createElement('button');b.className='thumb';b.dataset.index=i;const img=document.createElement('img');img.src=active.previews[i];img.alt='';img.loading='lazy';const s=document.createElement('span');s.textContent=`${i+1}. ${title}`;b.append(img,s);b.onclick=()=>{$('#gallery').close();show(i)};$('#grid').append(b);const p=img.cloneNode();p.loading='eager';p.alt=title;$('#print').append(p)});
 }
 function fit(){const m=$('main'),w=m.clientWidth-24,h=m.clientHeight-24;const width=Math.max(1,Math.min(w,h*16/9));$('#slide').style.width=width+'px';$('#slide').style.height=width*9/16+'px'}
-function surveyButton(){if(index!==data.surveyIndex)return;const b=document.createElement('button');b.className='survey-open';b.setAttribute('aria-label',ui[lang].open);b.onclick=()=>{const frame=$('#survey-frame');if(!frame.getAttribute('src'))frame.src='https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/';$('#survey-dialog').showModal()};$('#links').append(b)}
+function surveyButton(){
+ if(index!==data.surveyIndex)return;
+ const b=document.createElement('button');b.className='survey-open';b.setAttribute('aria-label',ui[lang].open);b.onclick=()=>{const frame=$('#survey-frame');if(!frame.getAttribute('src'))frame.src='https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/';$('#survey-dialog').showModal()};$('#links').append(b);
+ const r=document.createElement('button');r.className='survey-open survey-results';r.setAttribute('aria-label',ui[lang].results);r.onclick=()=>$('#results-dialog').showModal();$('#links').append(r)
+}
 function show(n){index=Math.max(0,Math.min(count-1,n));sequence++;renderTask?.cancel();$('#canvas').style.visibility='hidden';$('#links').replaceChildren();surveyButton();$('#preview').src=active.previews[index];$('#preview').alt=`${index+1}. ${active.titles[index]}`;$('#counter').textContent=`${index+1} / ${count}`;$('#select').value=index;$('#prev').disabled=index===0;$('#next').disabled=index===count-1;$('#progress').style.width=((index+1)/count*100)+'%';$('#announce').textContent=`${index+1} / ${count}: ${active.titles[index]}`;document.title=`${index+1} · ${active.titles[index]} — BilimAI Mektep`;document.querySelectorAll('.thumb').forEach((el,i)=>el.setAttribute('aria-current',String(i===index)));if(location.hash!==`#${index+1}`)history.replaceState(null,'',`#${index+1}`);fit();if(doc)render(sequence,index,doc,lang)}
 async function render(token,pageIndex,pdf,renderLang){try{const page=await pdf.getPage(pageIndex+1);if(token!==sequence)return;const width=$('#slide').clientWidth;const scale=Math.min(3,Math.max(2,devicePixelRatio||1))*width/page.getViewport({scale:1}).width;const viewport=page.getViewport({scale});const buffer=document.createElement('canvas');buffer.width=Math.ceil(viewport.width);buffer.height=Math.ceil(viewport.height);renderTask=page.render({canvasContext:buffer.getContext('2d',{alpha:false}),viewport,background:'rgb(255,255,255)'});await renderTask.promise;if(token!==sequence)return;const canvas=$('#canvas');canvas.width=buffer.width;canvas.height=buffer.height;canvas.getContext('2d',{alpha:false}).drawImage(buffer,0,0);canvas.setAttribute('aria-label',active.titles[pageIndex]);canvas.dataset.renderedPage=pageIndex+1;canvas.dataset.language=renderLang;canvas.style.visibility='visible';$('#error').textContent='';const annotations=await page.getAnnotations();if(token!==sequence)return;const base=page.getViewport({scale:1});annotations.forEach(a=>{if(a.subtype!=='Link'||!a.url||!/^https?:|^mailto:/i.test(a.url))return;const r=base.convertToViewportRectangle(a.rect);const el=document.createElement('a');el.href=a.url;el.target='_blank';el.rel='noopener noreferrer';el.setAttribute('aria-label',a.url);Object.assign(el.style,{left:Math.min(r[0],r[2])/base.width*100+'%',top:Math.min(r[1],r[3])/base.height*100+'%',width:Math.abs(r[2]-r[0])/base.width*100+'%',height:Math.abs(r[3]-r[1])/base.height*100+'%'});$('#links').append(el)});}catch(e){if(e.name!=='RenderingCancelledException'){console.error(e);$('#error').textContent=ui[lang].error}}}
 async function setLanguage(next){
