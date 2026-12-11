@@ -26,6 +26,8 @@
 #example-content td{vertical-align:top;border:1px solid #aeb9cb;padding:12px}
 #example-content td p:last-child{margin-bottom:0}
 .qmg-table-scroll{overflow-x:auto}
+#example-content table.full-document-wide{min-width:1500px}
+#example-content a{color:#6634d6;text-decoration:underline}
 @media(max-width:600px){#example-dialog{padding:14px}#example-dialog h1{font-size:20px}#example-content{padding:16px;font-size:16px;max-height:58dvh}.example-tools{gap:8px}#example-filename{font-size:12px}}
 
 .usage-stats-open{position:absolute;left:34%;top:87%;width:32%;height:7%;min-height:0;padding:0 10px;background:#713fff;color:white;border:0;border-radius:14px;box-shadow:0 6px 18px #713fff25;font-size:clamp(12px,1.7vw,26px);font-weight:700}
@@ -119,6 +121,7 @@
 <script src="presentation-ustaz6-data-58.js?v=ustaz6"></script>
 <script src="presentation-ethics-update.js?v=ethics"></script>
 <script src="ustaz-full-document.js?v=full-qmg"></script>
+<script src="tarbie-full-document.js?v=full-plan"></script>
 <script type="module">
 const data=JSON.parse(window.presentationChunks.join(''));delete window.presentationChunks;
 const delta=window.gylymDelta;
@@ -129,7 +132,7 @@ for(const language of ['kk','ru']){
  let encoded='';for(let start=0;start<output.length;start+=32766)encoded+=btoa(String.fromCharCode(...output.subarray(start,start+32766)));
  target.pdf=encoded;for(const page of change.pages){target.titles[page.index]=page.title;target.previews[page.index]=page.preview;}
 }
-data.tarbieExamples=delta.examples;data.ethics=delta.ethics;data.ustazDocument=window.ustazFullDocument;delete window.ustazFullDocument;delete window.gylymDelta;
+data.tarbieExamples=delta.examples;data.ethics=delta.ethics;data.ustazDocument=window.ustazFullDocument;data.tarbieDocument=window.tarbieFullDocument;delete window.tarbieFullDocument;delete window.ustazFullDocument;delete window.gylymDelta;
 
 const $=s=>document.querySelector(s),count=data.titles.length;
 const ui={
@@ -196,7 +199,14 @@ function surveyButton(){
 }
 let roleEffectKey='';
 let ustazEffectKey='';
-let ustazDocumentURL;
+const documentURLs=new Map();
+function openFullDocument(source,title,note){
+ if(!documentURLs.has(source.name))documentURLs.set(source.name,URL.createObjectURL(new Blob([bytes(source.docx)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})));
+ $('#example-dialog h1').textContent=title;$('#example-note').textContent=note;
+ const download=$('#example-download');download.href=documentURLs.get(source.name);download.download=source.name;download.textContent=lang==='kk'?'Түпнұсқа Word файлын жүктеу':'Скачать исходный Word-файл';
+ $('#example-filename').textContent=source.name;$('#example-content').innerHTML=source.html;$('#example-content').lang='kk';
+ $('#example-dialog').showModal();$('#example-content').scrollTop=0;
+}
 function ustazExample(){
  const key=index===5?lang:'';
  if(key!==ustazEffectKey){
@@ -210,12 +220,7 @@ function ustazExample(){
  const title=lang==='kk'?'Толық ҚМЖ: 9-сынып, химия':'Полный КСП: 9 класс, химия';
  const note=lang==='kk'?'Толық құжат: сабақ жоспары, тапсырмалар, дескрипторлар және әдістемелік қосымша. Түпнұсқа қазақ тілінде. Барлық материалды оқу үшін төмен қарай айналдырыңыз.':'Полный документ: план урока, задания, дескрипторы и методическое приложение. Оригинал на казахском языке. Прокрутите вниз, чтобы прочитать весь материал.';
  const b=document.createElement('button');b.className='ustaz-example-open';b.setAttribute('aria-label',caption);b.onclick=()=>{
-  const source=data.ustazDocument;
-  if(!ustazDocumentURL)ustazDocumentURL=URL.createObjectURL(new Blob([bytes(source.docx)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
-  $('#example-dialog h1').textContent=title;$('#example-note').textContent=note;
-  const download=$('#example-download');download.href=ustazDocumentURL;download.download=source.name;download.textContent=lang==='kk'?'Түпнұсқа Word файлын жүктеу':'Скачать исходный Word-файл';
-  $('#example-filename').textContent=source.name;$('#example-content').innerHTML=source.html;$('#example-content').lang='kk';
-  $('#example-dialog').showModal();$('#example-content').scrollTop=0;
+  openFullDocument(data.ustazDocument,title,note);
  };$('#links').append(b);
 }
 function pluginMapButtons(){
@@ -248,6 +253,10 @@ function tarbieExamples(){
   const b=document.createElement('button');b.className='tarbie-direction';b.setAttribute('aria-label',label);b.dataset.example=i;
   Object.assign(b.style,{left:(86+Math.floor(i/2)*446)/1440*100+'%',top:(424+i%2*96)/810*100+'%',width:382/1440*100+'%',height:78/810*100+'%'});
   b.onclick=()=>{
+   if(i===0){
+    openFullDocument(data.tarbieDocument,lang==='kk'?'7-сыныптың толық тәрбие жоспары · 2026–2027':'Полный план воспитательной работы 7 класса · 2026–2027',lang==='kk'?'Сіз ұсынған құжат толық берілген: барлық бөлімдер, айлар және кестелер. Түпнұсқа қазақ тілінде. Құжатты төмен қарай, кең кестелерді көлденең айналдырып оқуға болады.':'Ваш документ представлен полностью: все разделы, месяцы и таблицы. Оригинал на казахском языке. Прокручивайте документ вниз, а широкие таблицы — по горизонтали.');
+    return;
+   }
    const example=data.tarbieExamples[i];$('#tarbie-dialog h1').textContent=label;
    $('#tarbie-source').textContent=lang==='kk'?'Сіз ұсынған 7-сыныптың 2026–2027 оқу жылына арналған жоспарынан үзінді.':'Фрагмент предоставленного плана 7 класса на 2026–2027 учебный год. Текст оригинала на казахском языке.';
    const content=$('#tarbie-content');content.replaceChildren();const h=document.createElement('h2');h.textContent=example.title;
