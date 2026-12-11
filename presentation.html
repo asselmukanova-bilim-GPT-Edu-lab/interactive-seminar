@@ -48,6 +48,7 @@
 #usage-stats-note{font-size:15px;color:#61708b;line-height:1.5;margin:24px 0 0}
 @media(max-width:650px){#usage-stats-dialog{padding:24px 18px}#usage-stats-cards{grid-template-columns:1fr;gap:12px}.usage-stat-card{padding:18px 22px}.usage-stat-card h2{margin:0 0 10px;font-size:23px}.usage-stat-value{font-size:38px}.usage-stat-unit{margin-top:6px}#usage-stats-intro{font-size:18px}.usage-stats-open{left:27%;width:46%;border-radius:8px}}
 </style>
+<style id="arial-unified">html,body,button,input,select,textarea,dialog,dialog *,footer,footer *,#language-bar,#language-bar *,#links,#links *{font-family:Arial,sans-serif!important}</style>
 </head>
 <body>
 <div id="app"><header id="language-bar" aria-label="Тіл / Язык"><div id="section-nav" hidden><button id="back-map">← Жалпы картаға</button><span id="section-name"></span></div><div class="language-toggle" role="group" aria-label="Тіл / Язык"><button id="language-kk" lang="kk" aria-pressed="true">Қазақша</button><button id="language-ru" lang="ru" aria-pressed="false">Русский</button></div></header><main aria-label="Презентация"><div id="slide"><img id="preview" alt=""><canvas id="canvas" role="img"></canvas><div id="links"></div></div><div id="error" role="status"></div></main>
@@ -122,6 +123,7 @@
 <script src="presentation-ethics-update.js?v=ethics"></script>
 <script src="ustaz-full-document.js?v=full-qmg"></script>
 <script src="tarbie-full-document.js?v=full-plan"></script>
+<script src="arial-update.js?v=arial"></script>
 <script type="module">
 const data=JSON.parse(window.presentationChunks.join(''));delete window.presentationChunks;
 const delta=window.gylymDelta;
@@ -133,6 +135,13 @@ for(const language of ['kk','ru']){
  target.pdf=encoded;for(const page of change.pages){target.titles[page.index]=page.title;target.previews[page.index]=page.preview;}
 }
 data.tarbieExamples=delta.examples;data.ethics=delta.ethics;data.ustazDocument=window.ustazFullDocument;data.tarbieDocument=window.tarbieFullDocument;delete window.tarbieFullDocument;delete window.ustazFullDocument;delete window.gylymDelta;
+if(window.arialUpdate){
+ const change=window.arialUpdate,original=Uint8Array.from(atob(data.pdf),c=>c.charCodeAt(0)),output=new Uint8Array(change.pdf.size);let offset=0;
+ for(const part of change.pdf.segments){const bytes=Array.isArray(part)?original.subarray(part[0],part[0]+part[1]):Uint8Array.from(atob(part),c=>c.charCodeAt(0));output.set(bytes,offset);offset+=bytes.length;}
+ if(offset!==output.length)throw Error('Incomplete Arial update');
+ let encoded='';for(let start=0;start<output.length;start+=32766)encoded+=btoa(String.fromCharCode(...output.subarray(start,start+32766)));
+ data.pdf=encoded;data.previews[0]=change.preview;delete window.arialUpdate;
+}
 
 const $=s=>document.querySelector(s),count=data.titles.length;
 const ui={
