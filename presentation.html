@@ -148,11 +148,11 @@
 <script src="presentation-ustaz6-data-56.js?v=ustaz6"></script>
 <script src="presentation-ustaz6-data-57.js?v=ustaz6"></script>
 <script src="presentation-ustaz6-data-58.js?v=ustaz6"></script>
-<script src="presentation-ethics-update.js?v=direction-bullets"></script>
+<script src="presentation-ethics-update.js?v=gylym-algorithm"></script>
 <script src="ustaz-full-document.js?v=full-qmg"></script>
 <script src="tarbie-full-document.js?v=full-plan"></script>
 <script src="bilimclass-materials.js?v=bilimclass"></script>
-<script src="arial-update.js?v=direction-bullets"></script>
+<script src="arial-update.js?v=gylym-algorithm"></script>
 <script type="module">
 const data=JSON.parse(window.presentationChunks.join(''));delete window.presentationChunks;
 const delta=window.gylymDelta;
@@ -360,28 +360,26 @@ function gylymExample(){
  if(index!==7)return;
  const kk=lang==='kk';
  const steps=kk?[
-  ['Сұрақ','Қағаздың пішіні көпір көтеретін жүкке қалай әсер етеді?','Болжам жасаңыз: тегіс және бүктелген қағаздың қайсысы көбірек жүк көтеруі мүмкін? Неліктен?'],
-  ['Әдіс','Тек қағаз пішінін өзгертіңіз.','Қағаздың түрі, өлшемі, тіректер аралығы және жүктер бірдей болсын. Жүктемені бірдей қадаммен арттырыңыз. Әр нұсқаға үш қайталау жоспарлаңыз.'],
-  ['Сынақ','Екі пішінді бірдей ережемен сынаңыз.','Жүкті біртіндеп қосып, мұғаліммен келісілген иілу белгісіне дейін бақылаңыз. Әр қайталауға жаңа қағаз қолданыңыз. Жеңіл жүктермен жұмыс істеңіз.'],
-  ['Дерек','Өз өлшемдеріңізді кестеге жазыңыз.','Нұсқа · 1-сынақ · 2-сынақ · 3-сынақ · орташа мән. Жүк санын және иілуін белгілеңіз. Бір орташа мәнді қолмен тексеріңіз. Өлшемдерді ойдан қоспаңыз.'],
-  ['Қорытынды','Жауабыңызды өз деректеріңізбен негіздеңіз.','Қай нұсқа берілген жағдайда көбірек жүк көтерді? Қорытындыны сандармен дәлелдеңіз, шектеулерін және келесі сынақты атаңыз. ЖИ түсіндірмесін бастапқы дерекпен салыстырыңыз.']
+  ['Бағытты таңдау','Мақсат пен бастапқы мәліметті нақтылау.','Олимпиада, PISA, Дарын, Зерде, PBL және зерттеу немесе STEM/STEAM бағытын таңдаңыз. Пәнді, сыныпты, дайындық мерзімін және оқушының тәжірибесін көрсетіңіз. Жоба үшін тақырып пен қолжетімді ресурстарды қосыңыз.'],
+  ['Диагностика','Оқушының нақты жауабы арқылы бастапқы деңгейін анықтау.','Таңдалған бағытқа сай диагностикалық тапсырма мен бағалау критерийлерін дайындаңыз. Оқушы тапсырманы өздігінен орындайды. Мұғалім тексерген жауаптар негізінде меңгерілген дағдылар мен қиындықтарды талдаңыз. Жоба бағыты үшін зерттеу сұрағын қою, әдіс таңдау және дерекпен жұмыс істеу дағдыларын қарастырыңыз.'],
+  ['Жеке жоспар','Диагностика нәтижесін дайындық жоспарына айналдыру.','Анықталған қиындықтар негізінде мақсаттарды, тақырыптарды, тапсырмалар ретін, мерзімдерді және ілгерілеу критерийлерін белгілеңіз. Олимпиада мен PISA үшін жаттығу кезеңдерін, жоба үшін зерттеу немесе жобалау кезеңдерін жоспарлаңыз. Мұғалім жоспарды оқушының мүмкіндігіне бейімдейді.'],
+  ['Тапсырмалар','Жоспарға сай материал әзірлеу және ілгерілеуді бақылау.','Жоспардың әр кезеңіне сәйкес олимпиадалық, PISA мәнмәтіндік немесе жобалық тапсырмалар әзірлеңіз. Бағалау критерийлерін, қажет болғанда мұғалімге арналған шешімдер мен түсіндірмелерді қосыңыз. Оқушының нақты жауабы мен нәтижесі бойынша кері байланыс беріп, келесі тапсырмалар мен жоспарды нақтылаңыз.']
  ]:[
-  ['Вопрос','Как форма бумаги влияет на нагрузку, которую выдерживает мост?','Предположите, какая бумага — плоская или сложенная — выдержит больше одинаковых грузов. Объясните почему.'],
-  ['Метод','Изменяйте только форму бумаги.','Сохраните тип и размер бумаги, расстояние между опорами и одинаковые грузы. Увеличивайте нагрузку равными шагами. Запланируйте три повторения для каждой формы.'],
-  ['Испытание','Испытайте обе формы по одному правилу.','Добавляйте груз постепенно до согласованного с учителем признака прогиба. Для каждого повторения берите новую бумагу. Используйте лёгкие грузы.'],
-  ['Данные','Запишите собственные измерения в таблицу.','Вариант · опыт 1 · опыт 2 · опыт 3 · среднее. Фиксируйте число грузов и прогиб. Одно среднее проверьте вручную. Не добавляйте выдуманные измерения.'],
-  ['Вывод','Обоснуйте ответ своими данными.','Какая форма выдержала больше в заданных условиях? Подтвердите вывод числами, укажите ограничения и следующий опыт. Сравните объяснение ИИ с исходными данными.']
+  ['Выбор направления','Уточнить цель и исходные данные.','Выберите олимпиаду, PISA, Дарын, Зерде, PBL и исследование или STEM/STEAM. Укажите предмет, класс, срок подготовки и опыт ученика. Для проекта добавьте тему и доступные ресурсы.'],
+  ['Диагностика','Определить исходный уровень по реальному ответу ученика.','Подготовьте диагностическое задание и критерии оценивания для выбранного направления. Ученик выполняет задание самостоятельно. По ответам, проверенным учителем, проанализируйте освоенные навыки и затруднения. Для проекта оцените умение ставить исследовательский вопрос, выбирать метод и работать с данными.'],
+  ['Индивидуальный план','Построить план подготовки на основе диагностики.','По выявленным затруднениям определите цели, темы, последовательность заданий, сроки и критерии прогресса. Для олимпиады и PISA запланируйте этапы тренировки, для проекта — этапы исследования или проектирования. Учитель адаптирует план к возможностям ученика.'],
+  ['Генерация заданий','Подготовить материалы по плану и отслеживать прогресс.','Для каждого этапа плана создайте олимпиадные, контекстные задания PISA или проектные задания. Добавьте критерии оценивания, а при необходимости — решения и пояснения для учителя. По реальным ответам и результатам ученика подготовьте обратную связь и уточните следующие задания и план.']
  ];
- const open=document.createElement('button');open.className='gylym-open';open.setAttribute('aria-label',kk?'Зерттеу кезеңдерін ашу':'Открыть этапы исследования');
+ const open=document.createElement('button');open.className='gylym-open';open.style.top='77.16049%';open.setAttribute('aria-label',kk?'Алгоритмді ашу':'Открыть алгоритм');
  open.onclick=()=>{
-  $('#gylym-dialog h1').textContent=kk?'Қағаз көпір: зерттеу кезеңдері':'Бумажный мост: этапы исследования';
-  const nav=$('#gylym-stage-nav');nav.replaceChildren();
-  const select=n=>{const content=$('#gylym-stage-content');content.replaceChildren();const h=document.createElement('h2');h.textContent=(n+1)+'. '+steps[n][0];const lead=document.createElement('strong');lead.textContent=steps[n][1];const p=document.createElement('p');p.textContent=steps[n][2];content.append(h,lead,p);nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));$('#gylym-next').hidden=n===4;$('#gylym-next').onclick=()=>select(n+1)};
+  $('#gylym-dialog h1').textContent=kk?'Gylym BilimAI Mektep: жұмыс алгоритмі':'Gylym BilimAI Mektep: алгоритм работы';
+  const nav=$('#gylym-stage-nav');nav.replaceChildren();nav.setAttribute('aria-label',kk?'Жұмыс кезеңдері':'Этапы работы');
+  const select=n=>{const content=$('#gylym-stage-content');content.replaceChildren();const h=document.createElement('h2');h.textContent=(n+1)+'. '+steps[n][0];const lead=document.createElement('strong');lead.textContent=steps[n][1];const p=document.createElement('p');p.textContent=steps[n][2];content.append(h,lead,p);nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));$('#gylym-next').hidden=n===steps.length-1;$('#gylym-next').onclick=()=>select(n+1)};
   steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>select(i);nav.append(b)});
   $('#gylym-next').textContent=kk?'Келесі кезең →':'Следующий этап →';select(0);$('#gylym-dialog').showModal();
  };$('#links').append(open);
- const model=document.createElement('a');model.className='gylym-open gylym-model';model.setAttribute('aria-label',kk?'Модельді ашу':'Открыть модель');model.href='https://asselmukanova-bilim-gpt-edu-lab.github.io/bilim-ai-chatgpt-edu-kazakhstan/presentations/interactive-materials/materials/stem-seminar/stem-3d-s-kk.html';model.target='_blank';model.rel='noopener noreferrer';$('#links').append(model);
 }
+
 function ethicsResources(){
  if(index!==data.roleIndex)return;
  const button=document.createElement('button');button.className='ethics-open';button.setAttribute('aria-label',data.ethics[lang].open);
