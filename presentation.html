@@ -27,6 +27,24 @@
 #example-content td p:last-child{margin-bottom:0}
 .qmg-table-scroll{overflow-x:auto}
 @media(max-width:600px){#example-dialog{padding:14px}#example-dialog h1{font-size:20px}#example-content{padding:16px;font-size:16px;max-height:58dvh}.example-tools{gap:8px}#example-filename{font-size:12px}}
+
+.usage-stats-open{position:absolute;left:34%;top:87%;width:32%;height:7%;min-height:0;padding:0 10px;background:#713fff;color:white;border:0;border-radius:14px;box-shadow:0 6px 18px #713fff25;font-size:clamp(12px,1.7vw,26px);font-weight:700}
+.usage-stats-open:hover{background:#5e2ed5}.usage-stats-open:focus-visible{outline:3px solid #11aacb;outline-offset:4px}
+#usage-stats-dialog{width:min(1120px,94vw);background:#fff;color:#18234f;border:0;padding:32px;box-shadow:0 24px 80px #080b1680}
+#usage-stats-dialog::before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#713fff 75%,#16add6 75%)}
+#usage-stats-dialog header{align-items:flex-start;margin-bottom:20px}
+#usage-stats-title{font-size:clamp(22px,3vw,34px);line-height:1.2}
+#usage-stats-dialog [data-close]{background:#f0eaff;color:#6333d5;border:0;flex-shrink:0}
+#usage-stats-period{display:inline-block;background:#eee7ff;color:#6433d7;border-radius:30px;padding:9px 18px;font-weight:700;margin:0 0 12px}
+#usage-stats-intro{color:#61708b;font-size:21px;margin:0 0 26px;line-height:1.5}
+#usage-stats-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.usage-stat-card{padding:30px 24px;background:#f0eaff;border-radius:22px;border:1px solid #e1d5ff}
+.usage-stat-card:nth-child(2){background:#edf9fc;border-color:#d1eef6}.usage-stat-card:nth-child(3){background:#eef1ff;border-color:#dce2ff}
+.usage-stat-card h2{font-size:28px;margin:0 0 28px}.usage-stat-value{font-size:clamp(33px,4.5vw,56px);font-weight:800;color:#713fff;white-space:nowrap;margin:0;line-height:1.15;font-variant-numeric:tabular-nums}
+.usage-stat-card:nth-child(2) .usage-stat-value{color:#089dbd}.usage-stat-card:nth-child(3) .usage-stat-value{color:#4d53ce}
+.usage-stat-unit{font-size:18px;color:#61708b;margin:12px 0 0}
+#usage-stats-note{font-size:15px;color:#61708b;line-height:1.5;margin:24px 0 0}
+@media(max-width:650px){#usage-stats-dialog{padding:24px 18px}#usage-stats-cards{grid-template-columns:1fr;gap:12px}.usage-stat-card{padding:18px 22px}.usage-stat-card h2{margin:0 0 10px;font-size:23px}.usage-stat-value{font-size:38px}.usage-stat-unit{margin-top:6px}#usage-stats-intro{font-size:18px}.usage-stats-open{left:27%;width:46%;border-radius:8px}}
 </style>
 </head>
 <body>
@@ -37,7 +55,7 @@
 <dialog id="help"><header><h1>Презентацияны басқару</h1><button data-close="help" aria-label="Жабу">✕</button></header><p><kbd>←</kbd> <kbd>→</kbd> — слайдтарды ауыстыру<br><kbd>Home</kbd> / <kbd>End</kbd> — бірінші / соңғы слайд<br><kbd>F</kbd> — толық экран<br><kbd>G</kbd> — барлық слайд<br><kbd>Esc</kbd> — терезені жабу</p><p>Телефонда слайдтарды оңға немесе солға сырғытып ауыстыруға болады.</p><p>15 слайд · Слайдтарды интернетсіз көруге болады. Сауалнамаға интернет қажет. Дизайн Canva экспортынан сақталған. Мәтінді өзгерту үшін Canva түпнұсқасын пайдаланыңыз.</p><a class="download" id="download" download="BilimAI_Mektep.pdf">PDF жүктеу</a></dialog>
 <dialog id="survey-dialog"><header><h1>Экспресс-сауалнама</h1><button data-close="survey-dialog" aria-label="Сауалнаманы жабу">✕</button></header><iframe id="survey-frame" title="Директор орынбасарларына арналған сауалнама"></iframe><p>Интернет қажет. Егер сауалнама ашылмаса, <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/interactive-seminar/" target="_blank" rel="noopener noreferrer">жеке терезеде ашыңыз</a>.</p></dialog>
 <dialog id="results-dialog"><header><h1>Нәтижелерді көру</h1><button data-close="results-dialog" aria-label="Жабу">✕</button></header><h2 id="results-status"></h2><p id="results-note"></p></dialog>
-<dialog id="example-dialog"><header><h1></h1><button data-close="example-dialog" aria-label="Жабу">✕</button></header><p id="example-note"></p><div class="example-tools"><a id="example-download" class="download" href="#"></a><span id="example-filename"></span></div><article id="example-content" tabindex="0"></article></dialog><dialog id="tarbie-dialog"><header><h1></h1><button data-close="tarbie-dialog" aria-label="Жабу">✕</button></header><p id="tarbie-source"></p><div id="tarbie-content"></div></dialog><dialog id="gylym-dialog"><header><h1></h1><button data-close="gylym-dialog" aria-label="Жабу">✕</button></header><nav id="gylym-stage-nav" aria-label="Research stages"></nav><div id="gylym-stage-content" aria-live="polite"></div><button id="gylym-next"></button></dialog><dialog id="ethics-dialog"><header><h1></h1><button data-close="ethics-dialog" aria-label="Жабу">✕</button></header><p id="ethics-note"></p><div id="ethics-tabs" role="tablist"></div><div id="ethics-panel" role="tabpanel" tabindex="0"></div></dialog><div id="print"></div>
+<dialog id="example-dialog"><header><h1></h1><button data-close="example-dialog" aria-label="Жабу">✕</button></header><p id="example-note"></p><div class="example-tools"><a id="example-download" class="download" href="#"></a><span id="example-filename"></span></div><article id="example-content" tabindex="0"></article></dialog><dialog id="tarbie-dialog"><header><h1></h1><button data-close="tarbie-dialog" aria-label="Жабу">✕</button></header><p id="tarbie-source"></p><div id="tarbie-content"></div></dialog><dialog id="gylym-dialog"><header><h1></h1><button data-close="gylym-dialog" aria-label="Жабу">✕</button></header><nav id="gylym-stage-nav" aria-label="Research stages"></nav><div id="gylym-stage-content" aria-live="polite"></div><button id="gylym-next"></button></dialog><dialog id="ethics-dialog"><header><h1></h1><button data-close="ethics-dialog" aria-label="Жабу">✕</button></header><p id="ethics-note"></p><div id="ethics-tabs" role="tablist"></div><div id="ethics-panel" role="tabpanel" tabindex="0"></div></dialog><dialog id="usage-stats-dialog" aria-labelledby="usage-stats-title"><header><h1 id="usage-stats-title"></h1><button data-close="usage-stats-dialog" aria-label="Жабу">✕</button></header><p id="usage-stats-period"></p><p id="usage-stats-intro"></p><div id="usage-stats-cards"></div><p id="usage-stats-note"></p></dialog><div id="print"></div>
 <noscript>Презентацияны көрсету үшін браузерде JavaScript қосыңыз.</noscript>
 <script>window.presentationChunks=[];</script>
 <script src="presentation-ustaz6-data-00.js?v=ustaz6"></script>
@@ -306,9 +324,31 @@ function ethicsResources(){
  };$('#links').append(button);
 }
 
+function usageStatistics(){
+ if(index!==2)return;
+ const kk=lang==='kk';
+ const button=document.createElement('button');button.className='usage-stats-open';
+ button.textContent=kk?'30 күндегі статистика':'Статистика за 30 дней';
+ button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','usage-stats-dialog');
+ button.onclick=()=>{
+  $('#usage-stats-title').textContent=kk?'BilimAI Mektep: қолдану статистикасы':'BilimAI Mektep: статистика использования';
+  $('#usage-stats-period').textContent=kk?'30 күн ішінде':'За 30 дней';
+  $('#usage-stats-intro').textContent=kk?'Плагиндерді шақыру саны':'Количество вызовов плагинов';
+  const cards=$('#usage-stats-cards');cards.replaceChildren();
+  [['Ustaz','111\u202f304'],['Tarbie',kk?'19,9 мың':'19,9 тыс.'],['Gylym',kk?'9,3 мың':'9,3 тыс.']].forEach(([name,value])=>{
+   const card=document.createElement('article');card.className='usage-stat-card';
+   const title=document.createElement('h2');title.textContent=name;
+   const count=document.createElement('p');count.className='usage-stat-value';count.textContent=value;
+   const unit=document.createElement('p');unit.className='usage-stat-unit';unit.textContent=kk?'рет шақырылды':name==='Ustaz'?'вызова':'вызовов';
+   card.append(title,count,unit);cards.append(card);
+  });
+  $('#usage-stats-note').textContent=kk?'Көрсеткіштер бірегей пайдаланушылар санын емес, плагиндердің шақырылу санын көрсетеді.':'Показатели отражают количество вызовов плагинов, а не число уникальных пользователей.';
+  $('#usage-stats-dialog').showModal();
+ };$('#links').append(button);
+}
 function show(n){
  const pages=sectionPages();index=pages.includes(n)?n:pages[0];const position=pages.indexOf(index),total=pages.length;
- sequence++;renderTask?.cancel();$('#canvas').style.visibility='hidden';$('#links').replaceChildren();surveyButton();pluginMapButtons();basqaruDirectionButtons();roleEffect();ustazExample();tarbieExamples();gylymExample();ethicsResources();
+ sequence++;renderTask?.cancel();$('#canvas').style.visibility='hidden';$('#links').replaceChildren();surveyButton();pluginMapButtons();basqaruDirectionButtons();roleEffect();ustazExample();tarbieExamples();gylymExample();ethicsResources();usageStatistics();
  $('#preview').src=active.previews[index];$('#preview').alt=`${position+1}. ${active.titles[index]}`;$('#counter').textContent=`${position+1} / ${total}`;$('#select').value=index;
  $('#prev').disabled=position===0;$('#next').disabled=position===total-1;$('#progress').style.width=((position+1)/total*100)+'%';
  $('#announce').textContent=`${scope==='main'?'':pluginSections[scope].name+' · '}${position+1} / ${total}: ${active.titles[index]}`;
